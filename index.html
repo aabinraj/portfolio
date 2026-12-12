@@ -3,8 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abinraj Lalraj | Creative Technologist & AI Engineer</title>
-<meta name="description" content="Portfolio of Abinraj Lalraj - AI & ML Engineer, Creative Technologist, and Web Developer. Featuring projects, internships, and research foundations.">
+<title>Abinraj Lalraj | Creative Technologist &amp; AI Engineer</title>
+<meta name="description" content="Portfolio of Abinraj Lalraj - AI &amp; ML Engineer, Creative Technologist, and Web Developer. Featuring projects, internships, and research foundations.">
+
+<!-- ===== FAVICON (AL MONOGRAM) ===== -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23FFFFFF' stroke-opacity='0.2' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='30' font-weight='700' letter-spacing='-1'%3EAL%3C/text%3E%3C/svg%3E">
+
+<!-- ===== OPEN GRAPH & TWITTER META TAGS ===== -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-fawn-nine-45.vercel.app/">
+<meta property="og:title" content="Abinraj Lalraj | Creative Technologist &amp; AI Engineer">
+<meta property="og:description" content="Portfolio of Abinraj Lalraj - AI &amp; ML Engineer, Creative Technologist, and Web Developer. Featuring projects, internships, and research foundations.">
+<meta property="og:image" content="https://portfolio-fawn-nine-45.vercel.app/abinraj.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abinraj Lalraj | Creative Technologist &amp; AI Engineer">
+<meta name="twitter:description" content="Portfolio of Abinraj Lalraj - AI &amp; ML Engineer, Creative Technologist, and Web Developer. Featuring projects, internships, and research foundations.">
+<meta name="twitter:image" content="https://portfolio-fawn-nine-45.vercel.app/abinraj.jpeg">
 
 <!-- ===== FONTS ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +32,10 @@
     #loading-screen { display: none !important; }
     body { overflow: auto !important; }
     #cursor-dot, #cursor-circle { display: none !important; }
+    .reveal, .reveal-left, .reveal-right {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   </style>
 </noscript>
 
@@ -481,6 +499,8 @@ nav.scrolled {
   gap: 6px;
   cursor: pointer;
   padding: 8px;
+  background: transparent;
+  border: none;
 }
 
 .hamburger span {
@@ -944,8 +964,8 @@ section {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   max-width: 1140px;
   margin: 0 auto;
 }
@@ -954,7 +974,7 @@ section {
   background: var(--glass);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 2.2rem;
+  padding: 1.5rem 1.8rem;
   transition: all 0.35s var(--ease-out);
   position: relative;
   overflow: hidden;
@@ -991,7 +1011,7 @@ section {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #FFFFFF;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.45rem;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1005,14 +1025,53 @@ section {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-dim);
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.05rem;
   letter-spacing: 0.5px;
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+}
+
+.skill-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 0.45rem;
+}
+
+.skill-groups .skill-tags {
+  gap: 7px;
+}
+
+.skill-groups .skill-tag {
+  padding: 5px 11px;
+  font-size: 0.76rem;
+}
+
+@media (max-width: 1024px) {
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+  .skill-category {
+    padding: 1.35rem 1.25rem;
+  }
 }
 
 .skill-tag {
@@ -1036,23 +1095,21 @@ section {
 }
 
 .skill-tag:hover {
-  background: #FFFFFF;
-  color: #050505;
-  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-2px);
 }
 
 .skill-tag:hover i {
-  color: #050505;
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
    FEATURED PROJECTS SECTION
    ========================================================================== */
 #projects {
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
 .projects-grid {
@@ -1183,43 +1240,13 @@ section {
   color: #FFFFFF;
 }
 
-.todo-badge {
-  display: inline-block;
-  font-size: 0.64rem;
-  font-family: var(--font-mono);
-  background: rgba(234, 179, 8, 0.12);
-  color: #FACC15;
-  border: 1px solid rgba(234, 179, 8, 0.3);
-  padding: 1px 7px;
-  border-radius: var(--radius-sm);
-  margin-left: 6px;
-  letter-spacing: 0.5px;
-}
-
-.todo-pill {
-  color: #FACC15;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.5px;
-}
-
-.cert-todo-hint {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-dim);
-  margin-top: 0.85rem;
-  border-top: 1px dashed var(--border);
-  padding-top: 0.55rem;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 /* ==========================================================================
    INTERNSHIP EXPERIENCE SECTION
    ========================================================================== */
 #experience {
-  background: var(--bg);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .timeline {
@@ -1461,6 +1488,14 @@ section {
   line-height: 1.6;
   font-weight: 300;
   flex-grow: 1;
+}
+
+.cert-links {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 1.2rem;
 }
 
 /* ==========================================================================
@@ -1846,7 +1881,38 @@ footer {
 
 @media (max-width: 480px) {
   .about-stats { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #loading-screen,
+  #bg-canvas {
+    display: none !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ==========================================================================
@@ -2044,16 +2110,16 @@ footer {
   <ul class="nav-links" id="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#certifications">Certs</a></li>
     <li><a href="#resume">Resume</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+  <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- ==========================================================================
@@ -2085,7 +2151,7 @@ footer {
       <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="btn btn-primary">
         <i class="fab fa-github"></i> View GitHub
       </a>
-      <a href="https://drive.google.com/file/d/1QWxtHY84osEOFCtrzDzmvtCZIa8UX5Gp/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-secondary">
+      <a href="https://drive.google.com/file/d/1pwBHtOdGsc7TqmZRzDpeO5V0jDiNiutE/view" target="_blank" rel="noopener" class="btn btn-secondary">
         <i class="fa-solid fa-file-arrow-down"></i> Resume
       </a>
       <a href="#contact" class="btn btn-outline">
@@ -2137,16 +2203,16 @@ footer {
 
       <div class="about-stats">
         <div class="stat-card">
-          <div class="stat-num counter" data-target="8">0</div>
+          <div class="stat-num counter" data-target="9" data-suffix="+">0</div>
           <div class="stat-label">Projects &amp; Research</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num counter" data-target="3">0</div>
+          <div class="stat-num counter" data-target="3" data-suffix="+">0</div>
           <div class="stat-label">Years of Code</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num counter" data-target="2">0</div>
-          <div class="stat-label">Completed Internships (2026)</div>
+          <div class="stat-num counter" data-target="3" data-suffix="">0</div>
+          <div class="stat-label">Completed Internships</div>
         </div>
       </div>
     </div>
@@ -2167,13 +2233,14 @@ footer {
     <!-- Tier 1: Daily Use -->
     <div class="skill-category reveal" data-delay="0">
       <div class="skill-cat-title"><i class="fa-solid fa-bolt"></i> Daily Use</div>
-      <div class="skill-cat-subtitle">Technologies and tools in active daily production workflows</div>
+      <div class="skill-cat-subtitle">Tools I reach for in most of my projects</div>
       <div class="skill-tags">
         <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
-        <span class="skill-tag"><i class="fa-solid fa-brain"></i> Machine Learning / Scikit-Learn</span>
+        <span class="skill-tag"><i class="fa-solid fa-brain"></i> Scikit-learn &amp; ML</span>
+        <span class="skill-tag"><i class="fa-solid fa-table"></i> Pandas &amp; NumPy</span>
         <span class="skill-tag"><i class="fa-solid fa-chart-line"></i> Data Preprocessing &amp; Feature Engineering</span>
         <span class="skill-tag"><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
-        <span class="skill-tag"><i class="fa-solid fa-code"></i> VS Code &amp; Jupyter Notebooks</span>
+        <span class="skill-tag"><i class="fa-solid fa-code"></i> VS Code &amp; Jupyter</span>
         <span class="skill-tag"><i class="fab fa-linux"></i> Linux / Bash</span>
       </div>
     </div>
@@ -2181,246 +2248,59 @@ footer {
     <!-- Tier 2: Comfortable -->
     <div class="skill-category reveal" data-delay="100">
       <div class="skill-cat-title"><i class="fa-solid fa-circle-check"></i> Comfortable</div>
-      <div class="skill-cat-subtitle">Proven project implementations, architecture, and industry deliverables</div>
-      <div class="skill-tags">
-        <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
-        <span class="skill-tag"><i class="fab fa-js"></i> Modern JavaScript</span>
-        <span class="skill-tag"><i class="fab fa-react"></i> React.js</span>
-        <span class="skill-tag"><i class="fab fa-node-js"></i> Node.js</span>
-        <span class="skill-tag"><i class="fa-solid fa-diagram-project"></i> LangGraph &amp; LangChain</span>
-        <span class="skill-tag"><i class="fa-solid fa-database"></i> MySQL &amp; Query Optimization</span>
-        <span class="skill-tag"><i class="fa-solid fa-fire-flame-curved"></i> Firebase / Firestore</span>
-        <span class="skill-tag"><i class="fa-solid fa-chart-pie"></i> Power BI</span>
-        <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> RESTful APIs</span>
-        <span class="skill-tag"><i class="fa-solid fa-flask"></i> Flask</span>
-        <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</span>
+      <div class="skill-cat-subtitle">Used to build and ship projects</div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-tag"><i class="fa-solid fa-code"></i> TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Web &amp; Mobile</div>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fab fa-react"></i> React</span>
+            <span class="skill-tag"><i class="fa-solid fa-n"></i> Next.js</span>
+            <span class="skill-tag"><i class="fa-solid fa-mobile-screen"></i> React Native</span>
+            <span class="skill-tag"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="skill-tag"><i class="fa-solid fa-wind"></i> Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Backend &amp; Data</div>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fa-solid fa-bolt"></i> FastAPI</span>
+            <span class="skill-tag"><i class="fa-solid fa-flask"></i> Flask</span>
+            <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> REST APIs</span>
+            <span class="skill-tag"><i class="fa-solid fa-database"></i> MySQL</span>
+            <span class="skill-tag"><i class="fa-solid fa-database"></i> PostgreSQL</span>
+            <span class="skill-tag"><i class="fa-solid fa-fire-flame-curved"></i> Firebase / Firestore</span>
+            <span class="skill-tag"><i class="fa-solid fa-chart-pie"></i> Power BI</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AI</div>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fa-solid fa-diagram-project"></i> LangGraph &amp; LangChain</span>
+            <span class="skill-tag"><i class="fa-solid fa-sparkles"></i> Gemini API</span>
+            <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- Tier 3: Familiar -->
     <div class="skill-category reveal" data-delay="200">
       <div class="skill-cat-title"><i class="fa-solid fa-layer-group"></i> Familiar</div>
-      <div class="skill-cat-subtitle">Foundational knowledge, academic exposure, and emerging exploration</div>
+      <div class="skill-cat-subtitle">Working knowledge, still building depth</div>
       <div class="skill-tags">
+        <span class="skill-tag"><i class="fa-solid fa-fire"></i> PyTorch &amp; Deep Learning</span>
         <span class="skill-tag"><i class="fa-solid fa-leaf"></i> MongoDB</span>
-        <span class="skill-tag"><i class="fa-solid fa-fire"></i> PyTorch / Deep Learning</span>
         <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Google Cloud AI</span>
         <span class="skill-tag"><i class="fa-solid fa-paper-plane"></i> Postman</span>
-        <span class="skill-tag"><i class="fa-brands fa-bootstrap"></i> Bootstrap &amp; Responsive UI</span>
-        <span class="skill-tag"><i class="fa-solid fa-route"></i> Driver.js</span>
-        <span class="skill-tag"><i class="fa-solid fa-microchip"></i> Computer Architecture</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==========================================================================
-     FEATURED PROJECTS & RESEARCH SECTION
-     ========================================================================== -->
-<section id="projects">
-  <div class="section-header reveal">
-    <div class="section-tag">Portfolio Archive</div>
-    <h2 class="section-title serif-title">Featured <i>Projects</i></h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="projects-grid">
-    <!-- Project 01 -->
-    <div class="project-card reveal" data-delay="0">
-      <div class="project-img">
-        <i class="fa-solid fa-shield-halved"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">01 — CYBERSECURITY &amp; ML</div>
-        <h3 class="project-title">PhishDetect — Phishing URL Detection System</h3>
-        <p class="project-desc">
-          Machine learning-based URL security classifier that evaluates URLs for malicious phishing signatures. Features confidence-threshold tuning, allowlist domain overrides, batch CSV classification, and rigorous ROC-AUC validation.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">Machine Learning</span>
-          <span class="tech-tag">Scikit-Learn</span>
-          <span class="tech-tag">Security</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
-          <i class="fab fa-github"></i> Source Code
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 02 -->
-    <div class="project-card reveal" data-delay="100">
-      <div class="project-img">
-        <i class="fa-solid fa-comments"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">02 — GENERATIVE AI &amp; MULTI-AGENT</div>
-        <h3 class="project-title">AI Debate Application</h3>
-        <p class="project-desc">
-          State-of-the-art conversational application engineered with LangGraph multi-agent workflows. Simulates structured intellectual debates with counter-argument generation, contextual rebuttals, and synthesis using LLMs.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">LangGraph</span>
-          <span class="tech-tag">LangChain</span>
-          <span class="tech-tag">LLMs</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
-          <i class="fab fa-github"></i> Source Code
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 03 (New) -->
-    <div class="project-card reveal" data-delay="200">
-      <div class="project-img">
-        <i class="fa-solid fa-cloud-bolt"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">03 — METEOROLOGICAL INTELLIGENCE &amp; LLMS</div>
-        <h3 class="project-title">WeatherGPT — Conversational Weather Intelligence</h3>
-        <p class="project-desc">
-          Specialized meteorological dialogue system and predictive query engine powered by LLMs. Provides natural language synthesis of meteorological data, localized forecast reasoning, and extreme weather anomaly detection.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">LLMs</span>
-          <span class="tech-tag">NLP</span>
-          <span class="tech-tag">Meteorology</span>
-          <span class="tech-tag">FastAPI</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="#" class="project-link" data-todo="TODO: Add WeatherGPT GitHub repository URL" onclick="event.preventDefault();">
-          <i class="fab fa-github"></i> Source Code <span class="todo-badge">TODO</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 04 (New) -->
-    <div class="project-card reveal" data-delay="0">
-      <div class="project-img">
-        <i class="fa-solid fa-wind"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">04 — DEEP LEARNING &amp; ATMOSPHERIC MODELING</div>
-        <h3 class="project-title">Hierarchical AI Meteorologist</h3>
-        <p class="project-desc">
-          Hierarchical multi-scale deep learning model designed for atmospheric pattern analysis, multi-resolution sensor integration, and high-accuracy numerical weather forecast refinement.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">Deep Learning</span>
-          <span class="tech-tag">Time Series</span>
-          <span class="tech-tag">Atmospheric Physics</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="#" class="project-link" data-todo="TODO: Add Hierarchical AI Meteorologist GitHub repository URL" onclick="event.preventDefault();">
-          <i class="fab fa-github"></i> Source Code <span class="todo-badge">TODO</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 05 (New) -->
-    <div class="project-card reveal" data-delay="100">
-      <div class="project-img">
-        <i class="fa-solid fa-book-bookmark"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">05 — IEEE RESEARCH &amp; SYSTEMATIC SURVEY</div>
-        <h3 class="project-title">Comprehensive Survey on AI in Meteorology</h3>
-        <p class="project-desc">
-          In-depth IEEE survey paper examining deep learning architectures, spatio-temporal transformers, and multi-modal radar/satellite data fusion across contemporary meteorological applications.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">IEEE</span>
-          <span class="tech-tag">Research Survey</span>
-          <span class="tech-tag">Deep Learning</span>
-          <span class="tech-tag">Spatio-Temporal ML</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="#" class="project-link" data-todo="TODO: Add IEEE Publication / DOI URL" onclick="event.preventDefault();">
-          <i class="fa-solid fa-file-pdf"></i> IEEE Publication <span class="todo-badge">TODO</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 06 -->
-    <div class="project-card reveal" data-delay="200">
-      <div class="project-img">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">06 — CRISIS MANAGEMENT &amp; FULL-STACK</div>
-        <h3 class="project-title">SIH Disaster Management System</h3>
-        <p class="project-desc">
-          Smart India Hackathon project built for rapid crisis reporting, resource dispatching, volunteer coordination, and emergency rescue assistance to streamline disaster response.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Web Technologies</span>
-          <span class="tech-tag">Database Systems</span>
-          <span class="tech-tag">Rapid Response</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
-          <i class="fab fa-github"></i> Source Code
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 07 -->
-    <div class="project-card reveal" data-delay="0">
-      <div class="project-img">
-        <i class="fa-solid fa-book-open"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">07 — DATABASE ARCHITECTURE</div>
-        <h3 class="project-title">Library Management System</h3>
-        <p class="project-desc">
-          Automated database management platform handling user cataloging, book issuance, return tracking, and real-time inventory reconciliation with comprehensive ACID transactions.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">PHP</span>
-          <span class="tech-tag">MySQL</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
-          <i class="fab fa-github"></i> Source Code
-        </a>
-      </div>
-    </div>
-
-    <!-- Project 08 -->
-    <div class="project-card reveal" data-delay="100">
-      <div class="project-img">
-        <i class="fa-brands fa-java"></i>
-      </div>
-      <div class="project-body">
-        <div class="project-num">08 — APPLICATION DEVELOPMENT</div>
-        <h3 class="project-title">Java Web &amp; Desktop Software Suite</h3>
-        <p class="project-desc">
-          Comprehensive GUI and web application developed during internship training. Implemented OOP design patterns, clean module separation, unit testing, and structured input validation.
-        </p>
-        <div class="project-tech">
-          <span class="tech-tag">Java</span>
-          <span class="tech-tag">HTML5</span>
-          <span class="tech-tag">CSS3</span>
-          <span class="tech-tag">JavaScript</span>
-        </div>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
-          <i class="fab fa-github"></i> Source Code
-        </a>
+        <span class="skill-tag"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
       </div>
     </div>
   </div>
@@ -2548,6 +2428,199 @@ footer {
 </section>
 
 <!-- ==========================================================================
+     FEATURED PROJECTS & RESEARCH SECTION
+     ========================================================================== -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-tag">Portfolio Archive</div>
+    <h2 class="section-title serif-title">Featured <i>Projects</i></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+    <!-- Project 01: WeatherGPT -->
+    <div class="project-card reveal" data-delay="0">
+      <div class="project-img">
+        <i class="fa-solid fa-cloud-bolt"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">01 — AI &amp; MOBILE</div>
+        <h3 class="project-title">WeatherGPT</h3>
+        <p class="project-desc">
+          Weather decision-support app with a Gemini agent, a 4-layer verification engine that shows a confidence score, multilingual voice input and persona-based advisories.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">React Native</span>
+          <span class="tech-tag">Expo</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">Gemini</span>
+          <span class="tech-tag">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 02: Hierarchical AI Meteorologist -->
+    <div class="project-card reveal" data-delay="100">
+      <div class="project-img">
+        <i class="fa-solid fa-wind"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">02 — LLM SYSTEMS &amp; VERIFICATION</div>
+        <h3 class="project-title">Hierarchical AI Meteorologist</h3>
+        <p class="project-desc">
+          Weather analysis system built on FastAPI and Gemini, with a four-module engine that checks facts, meteorological rules, causal links and temporal consistency.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">Gemini</span>
+          <span class="tech-tag">Pydantic</span>
+          <span class="tech-tag">Open-Meteo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 03: Interactive Wedding Invitation -->
+    <div class="project-card reveal" data-delay="200">
+      <div class="project-img">
+        <i class="fa-solid fa-envelope-open-text"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">03 — FREELANCE</div>
+        <h3 class="project-title">Interactive Wedding Invitation</h3>
+        <p class="project-desc">
+          Paid client project: an interactive digital wedding invitation website with animations and a Firebase backend.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Next.js</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Framer Motion</span>
+          <span class="tech-tag">Firestore</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 04: AI Debate Application -->
+    <div class="project-card reveal" data-delay="0">
+      <div class="project-img">
+        <i class="fa-solid fa-comments"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">04 — GENERATIVE AI &amp; MULTI-AGENT</div>
+        <h3 class="project-title">AI Debate Application</h3>
+        <p class="project-desc">
+          Conversational application engineered with LangGraph multi-agent workflows. Simulates structured intellectual debates with counter-argument generation, contextual rebuttals, and synthesis using LLMs.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">LangGraph</span>
+          <span class="tech-tag">LangChain</span>
+          <span class="tech-tag">LLMs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 05: PhishDetect -->
+    <div class="project-card reveal" data-delay="100">
+      <div class="project-img">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">05 — CYBERSECURITY &amp; ML</div>
+        <h3 class="project-title">PhishDetect — Phishing URL Detection System</h3>
+        <p class="project-desc">
+          Machine learning-based URL security classifier that evaluates URLs for malicious phishing signatures. Features confidence-threshold tuning, allowlist domain overrides, batch CSV classification, and ROC-AUC validation.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Machine Learning</span>
+          <span class="tech-tag">Scikit-Learn</span>
+          <span class="tech-tag">Security</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 06: Research Paper -->
+    <div class="project-card reveal" data-delay="200">
+      <div class="project-img">
+        <i class="fa-solid fa-book-bookmark"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">06 — RESEARCH PAPER · AI &amp; METEOROLOGY</div>
+        <h3 class="project-title">Verifying AI Weather Forecasts</h3>
+        <p class="project-desc">
+          An IEEE-format paper on a four-module deterministic engine that checks AI-generated weather analysis for factual, meteorological, causal and temporal consistency.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">IEEE Format</span>
+          <span class="tech-tag">LLM Verification</span>
+          <span class="tech-tag">Meteorology</span>
+          <span class="tech-tag">Research</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 07: OceanAlert -->
+    <div class="project-card reveal" data-delay="0">
+      <div class="project-img">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">07 — CRISIS MANAGEMENT &amp; FULL-STACK</div>
+        <h3 class="project-title">OceanAlert — SIH Disaster Management</h3>
+        <p class="project-desc">
+          Smart India Hackathon team project built for rapid crisis reporting, resource dispatching, volunteer coordination, and emergency rescue assistance to streamline disaster response.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Web Technologies</span>
+          <span class="tech-tag">Database Systems</span>
+          <span class="tech-tag">Rapid Response</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 08: InAmigos Foundation Website Rebuild -->
+    <div class="project-card reveal" data-delay="100">
+      <div class="project-img">
+        <i class="fa-solid fa-globe"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">08 — INTERNSHIP</div>
+        <h3 class="project-title">InAmigos Foundation Website Rebuild</h3>
+        <p class="project-desc">
+          Rebuilt an NGO's website in React during my internship.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Vite</span>
+          <span class="tech-tag">Tailwind CSS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 09: Library Management System -->
+    <div class="project-card reveal" data-delay="200">
+      <div class="project-img">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">09 — DATABASE ARCHITECTURE</div>
+        <h3 class="project-title">Library Management System</h3>
+        <p class="project-desc">
+          Automated database management platform handling user cataloging, book issuance, return tracking, and inventory reconciliation.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">PHP</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
      MY EDUCATION SECTION
      ========================================================================== -->
 <section id="education">
@@ -2578,7 +2651,7 @@ footer {
       <div class="timeline-content">
         <h3 class="timeline-title">Higher Secondary (Science PCM)</h3>
         <div class="timeline-org">
-          <i class="fa-solid fa-school"></i> Sies College of Engineering
+          <i class="fa-solid fa-school"></i> Sies College of Science ,Commerce and Arts 
         </div>
         <p class="timeline-desc">
           Completed +2 Science education with core disciplines in Physics, Chemistry, and Mathematics, forming a solid analytical and problem-solving bedrock.
@@ -2605,6 +2678,11 @@ footer {
       <div class="cert-tag-meta">120 Hours OJT · A+ Grade</div>
       <h4 class="cert-title">Data Science &amp; Analytics</h4>
       <p class="cert-desc">Imarticus Learning &amp; Skill India · Completed with A+ Grade Performance</p>
+      <div class="cert-links">
+        <a href="https://drive.google.com/file/d/1kUKl-kQYIPzsBtLqWDnK2jjncsKubnDu/view?usp=drive_link" target="_blank" rel="noopener" class="project-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+        </a>
+      </div>
     </div>
 
     <!-- Cert 2: InAmigos Web Development -->
@@ -2613,49 +2691,50 @@ footer {
       <div class="cert-tag-meta">Internship Certificate</div>
       <h4 class="cert-title">Web Development</h4>
       <p class="cert-desc">InAmigos Foundation · Certificate of Internship (Reg U85300CT2020NPL010641)</p>
+      <div class="cert-links">
+        <a href="https://drive.google.com/file/d/1o7qCwOYYbGzY_6LUbx6WxeFLIEYY0pL2/view?usp=drive_link" target="_blank" rel="noopener" class="project-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+        </a>
+      </div>
     </div>
 
-    <!-- Cert 3: Letter of Recommendation -->
+    <!-- Cert 3: Power BI -->
     <div class="cert-card reveal" data-delay="200">
-      <div class="cert-icon"><i class="fa-solid fa-stamp"></i></div>
-      <div class="cert-tag-meta">Executive Commendation</div>
-      <h4 class="cert-title">Letter of Recommendation</h4>
-      <p class="cert-desc">Govind Shukla, Founder &amp; CEO · InAmigos Foundation</p>
-    </div>
-
-    <!-- Cert 4: Power BI (Flagged as TODO) -->
-    <div class="cert-card reveal" data-delay="0">
       <div class="cert-icon"><i class="fa-solid fa-chart-simple"></i></div>
-      <div class="cert-tag-meta">Data Intelligence · <span class="todo-pill">TODO: Issuer &amp; Link</span></div>
+      <div class="cert-tag-meta">Data Intelligence · Udemy &amp; Infosys</div>
       <h4 class="cert-title">Power BI Data Analysis</h4>
-      <p class="cert-desc">Enterprise Business Intelligence, DAX queries, and dashboard design.</p>
-      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add credential verification link &amp; issuer</div>
+      <p class="cert-desc">Udemy &amp; Infosys · Business Intelligence, DAX queries, and dashboard design.</p>
+      <div class="cert-links">
+        <a href="https://drive.google.com/file/d/1KbJ1QYWtIJy-qDL9Nr2tRWACegTbA3NV/view?usp=drive_link" target="_blank" rel="noopener" class="project-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+        </a>
+      </div>
     </div>
 
-    <!-- Cert 5: Python (Flagged as TODO) -->
-    <div class="cert-card reveal" data-delay="100">
+    <!-- Cert 4: Python -->
+    <div class="cert-card reveal" data-delay="0">
       <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
-      <div class="cert-tag-meta">Programming Mastery · <span class="todo-pill">TODO: Issuer &amp; Link</span></div>
+      <div class="cert-tag-meta">Programming Mastery</div>
       <h4 class="cert-title">Python Certification</h4>
       <p class="cert-desc">Data structures, OOP paradigms, and algorithms.</p>
-      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add credential verification link &amp; issuer</div>
+      <div class="cert-links">
+        <a href="https://drive.google.com/file/d/1EfMCBdyn-870jylw67YpJAOaT_H0pPEZ/view?usp=drive_link" target="_blank" rel="noopener" class="project-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+        </a>
+      </div>
     </div>
 
-    <!-- Cert 6: Academic Honors -->
-    <div class="cert-card reveal" data-delay="200">
-      <div class="cert-icon"><i class="fa-solid fa-trophy"></i></div>
-      <div class="cert-tag-meta">National Hackathons</div>
-      <h4 class="cert-title">Academic &amp; SIH Honors</h4>
-      <p class="cert-desc">Smart India Hackathon participant &amp; inter-collegiate technical accolades</p>
-    </div>
-
-    <!-- Cert 7: Google Cloud AI (Flagged as TODO) -->
-    <div class="cert-card reveal" data-delay="300">
+    <!-- Cert 5: Google Cloud & DeepMind -->
+    <div class="cert-card reveal" data-delay="100">
       <div class="cert-icon"><i class="fa-solid fa-cloud"></i></div>
-      <div class="cert-tag-meta">Deep Learning Foundations · <span class="todo-pill">TODO: Link</span></div>
+      <div class="cert-tag-meta">Deep Learning Foundations</div>
       <h4 class="cert-title">Google Cloud &amp; DeepMind</h4>
       <p class="cert-desc">AI Research Foundations Track &amp; Cloud ML architectures.</p>
-      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add completion verification link &amp; date</div>
+      <div class="cert-links">
+        <a href="https://drive.google.com/file/d/1qH3_xqp1WpuzvobCVhLIyUoaX7mAgXWB/view?usp=drive_link" target="_blank" rel="noopener" class="project-link">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -2670,7 +2749,7 @@ footer {
     <p class="resume-desc">
       Detailed overview of my academic background, technical skills, production projects, and verified internship credentials.
     </p>
-    <a href="https://drive.google.com/file/d/1QWxtHY84osEOFCtrzDzmvtCZIa8UX5Gp/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary" style="margin: 0 auto; display: inline-flex;">
+    <a href="https://drive.google.com/file/d/1pwBHtOdGsc7TqmZRzDpeO5V0jDiNiutE/view" target="_blank" rel="noopener" class="btn btn-primary" style="margin: 0 auto; display: inline-flex;">
       <i class="fa-solid fa-arrow-down"></i> Download Resume (PDF)
     </a>
   </div>
@@ -2779,6 +2858,8 @@ footer {
      JAVASCRIPT LOGIC
      ========================================================================== -->
 <script>
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ==========================================================================
    1. HIGH-SPEED CIPHER / DECRYPT ENGINE
    ========================================================================== */
@@ -2786,6 +2867,11 @@ const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,
 
 function scrambleText(element, finalText, duration = 1200, callback = null) {
   if (!element) return;
+  if (prefersReducedMotion) {
+    element.textContent = finalText;
+    if (callback) callback();
+    return;
+  }
   const startTime = performance.now();
   const len = finalText.length;
   
@@ -2850,13 +2936,15 @@ try {
   hasSeenLoaderThisSession = false;
 }
 
-if (hasSeenLoaderThisSession && loaderScreen) {
-  // Instant bypass for returning session visits
+if ((prefersReducedMotion || hasSeenLoaderThisSession) && loaderScreen) {
+  // Instant bypass for reduced motion or returning session visits
   loaderScreen.style.display = 'none';
   loaderScreen.classList.add('completed');
   document.body.style.overflow = 'auto';
-  window.addEventListener('DOMContentLoaded', triggerHeroCipher);
-  setTimeout(triggerHeroCipher, 100);
+  if (!prefersReducedMotion) {
+    window.addEventListener('DOMContentLoaded', triggerHeroCipher);
+    setTimeout(triggerHeroCipher, 100);
+  }
 } else {
   // Lock scroll while loader is active
   document.body.style.overflow = 'hidden';
@@ -2939,7 +3027,7 @@ function triggerHeroCipher() {
   }, 200);
 }
 
-if (heroCipher) {
+if (heroCipher && !prefersReducedMotion) {
   heroCipher.addEventListener('mouseenter', triggerHeroCipher);
   heroCipher.addEventListener('click', triggerHeroCipher);
 }
@@ -3015,7 +3103,7 @@ window.addEventListener('scroll', () => {
 const orb1 = document.getElementById('orb-1');
 const orb2 = document.getElementById('orb-2');
 
-if (finePointerQuery.matches && canvas) {
+if (finePointerQuery.matches && canvas && !prefersReducedMotion) {
   const ctx = canvas.getContext('2d');
   let width, height;
   let particles = [];
@@ -3128,33 +3216,48 @@ if (finePointerQuery.matches && canvas) {
 /* ==========================================================================
    6. SCROLL REVEAL OBSERVER WITH UNOBSERVE
    ========================================================================== */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      const delay = entry.target.dataset.delay || 0;
-      setTimeout(() => {
-        entry.target.classList.add('visible');
-
-        // Animate stats counters inside once
-        entry.target.querySelectorAll('.counter').forEach(animateCounter);
-      }, delay);
-      observer.unobserve(entry.target);
-    }
+if (prefersReducedMotion) {
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    el.classList.add('visible');
   });
-}, { threshold: 0.12 });
+  document.querySelectorAll('.counter').forEach(el => {
+    const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
+    el.textContent = el.dataset.target + suffix;
+  });
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
 
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+          // Animate stats counters inside once
+          entry.target.querySelectorAll('.counter').forEach(animateCounter);
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+}
 
 function animateCounter(el) {
   const target = +el.dataset.target;
+  const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
+  if (prefersReducedMotion) {
+    el.textContent = target + suffix;
+    return;
+  }
   const duration = 1400;
   let start = null;
   function step(ts) {
     if (!start) start = ts;
     const progress = Math.min((ts - start) / duration, 1);
-    el.textContent = Math.floor(progress * target) + '+';
+    el.textContent = Math.floor(progress * target) + suffix;
     if (progress < 1) requestAnimationFrame(step);
-    else el.textContent = target + '+';
+    else el.textContent = target + suffix;
   }
   requestAnimationFrame(step);
 }
@@ -3177,13 +3280,19 @@ function highlightNav() {
 
 function toggleMenu() {
   const menu = document.getElementById('nav-links');
-  if (menu) menu.classList.toggle('open');
+  const btn = document.getElementById('hamburger');
+  if (menu) {
+    const isOpen = menu.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+  }
 }
 
 document.querySelectorAll('.nav-links a').forEach(a => {
   a.addEventListener('click', () => {
     const menu = document.getElementById('nav-links');
+    const btn = document.getElementById('hamburger');
     if (menu) menu.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
   });
 });
 
@@ -3202,6 +3311,10 @@ const typedElem = document.getElementById('typed-text');
 
 function typeRoles() {
   if (!typedElem) return;
+  if (prefersReducedMotion) {
+    typedElem.textContent = roles[0];
+    return;
+  }
   const currentRole = roles[roleIdx];
   if (!isDeleting) {
     typedElem.textContent = currentRole.slice(0, ++charIdx);
@@ -3227,7 +3340,7 @@ typeRoles();
 // Web3Forms access key configuration:
 // Paste your key below to activate Web3Forms.
 // When left as empty string "", the form automatically uses FormSubmit AJAX!
-const WEB3FORMS_ACCESS_KEY = ""; // TODO: Paste your Web3Forms access key here
+const WEB3FORMS_ACCESS_KEY = "";
 
 async function handleFormSubmit(event) {
   if (event) event.preventDefault();
@@ -3336,7 +3449,7 @@ function showToast(msg, success = true) {
 /* ==========================================================================
    10. CARD TILT 3D PARALLAX — Desktop Fine Pointer Only
    ========================================================================== */
-if (finePointerQuery.matches) {
+if (finePointerQuery.matches && !prefersReducedMotion) {
   document.querySelectorAll('.project-card, .timeline-content').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();

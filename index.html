@@ -12,8 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- ===== EMAILJS CLIENT SDK ===== -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- Fail-safe for JS-disabled or script failures -->
+<noscript>
+  <style>
+    #loading-screen { display: none !important; }
+    body { overflow: auto !important; }
+    #cursor-dot, #cursor-circle { display: none !important; }
+  </style>
+</noscript>
 
 <style>
 /* ==========================================================================
@@ -75,16 +81,9 @@ body {
   font-size: 15px;
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none;
+  cursor: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Restore default cursor on touch/mobile devices */
-@media (pointer: coarse), (hover: none), (max-width: 768px) {
-  body, body * {
-    cursor: auto !important;
-  }
 }
 
 ::selection {
@@ -94,6 +93,7 @@ body {
 
 /* ==========================================================================
    CUSTOM CURSOR (DIFFERENCE BLEND MODE)
+   Only active for devices with fine pointer (mouse/trackpad) and hover capability.
    ========================================================================== */
 #cursor-dot {
   width: 8px;
@@ -108,6 +108,7 @@ body {
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
   transition: width 0.2s, height 0.2s, opacity 0.2s;
+  opacity: 0;
 }
 
 #cursor-circle {
@@ -122,7 +123,8 @@ body {
   z-index: 99999;
   transform: translate(-50%, -50%);
   mix-blend-mode: difference;
-  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.2s;
+  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.2s, opacity 0.2s;
+  opacity: 0;
 }
 
 body.hovering #cursor-dot {
@@ -134,6 +136,29 @@ body.hovering #cursor-circle {
   height: 60px;
   border-color: #FFFFFF;
   background: rgba(255, 255, 255, 0.1);
+}
+
+/* Only hide standard cursor on devices with true fine pointer and hover support */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role="button"], input, textarea, select, .btn, .btn-submit, .hamburger, .tech-float, .project-card, .cert-card, .stat-card, #hero-cipher {
+    cursor: none;
+  }
+}
+
+/* Fallback: Ensure standard cursor on touch devices and touch laptops */
+@media (pointer: coarse), (hover: none) {
+  body, body * {
+    cursor: auto !important;
+  }
+  a, button, [role="button"], .btn, .btn-submit, .hamburger {
+    cursor: pointer !important;
+  }
+  #cursor-dot, #cursor-circle {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -298,6 +323,7 @@ body.hovering #cursor-circle {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
 }
@@ -453,7 +479,7 @@ nav.scrolled {
   display: none;
   flex-direction: column;
   gap: 6px;
-  cursor: none;
+  cursor: pointer;
   padding: 8px;
 }
 
@@ -539,6 +565,7 @@ nav.scrolled {
    ========================================================================== */
 #hero {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -656,7 +683,7 @@ nav.scrolled {
   letter-spacing: 0.5px;
   text-decoration: none;
   transition: all 0.35s var(--ease-out);
-  cursor: none;
+  cursor: pointer;
   border: 1px solid transparent;
 }
 
@@ -741,35 +768,6 @@ nav.scrolled {
   50% { transform: translateY(-7px); }
 }
 
-.scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.scroll-line {
-  width: 1px;
-  height: 45px;
-  background: linear-gradient(to bottom, #FFFFFF, transparent);
-  animation: scroll-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
-  50% { opacity: 1; }
-  100% { opacity: 0; transform: scaleY(1); transform-origin: top; }
-}
-
 /* ==========================================================================
    SECTIONS BASE STYLING
    ========================================================================== */
@@ -779,6 +777,7 @@ section {
   z-index: 2;
 }
 
+/* Scroll reveal initial states */
 .reveal {
   opacity: 0;
   transform: translateY(35px);
@@ -810,7 +809,7 @@ section {
 }
 
 /* ==========================================================================
-   ABOUT SECTION
+   ABOUT ME SECTION
    ========================================================================== */
 #about {
   background: var(--bg-subtle);
@@ -820,10 +819,10 @@ section {
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: 1fr 1.35fr;
   gap: 5.5rem;
   align-items: center;
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
 }
 
@@ -833,14 +832,12 @@ section {
 
 .about-img {
   width: 100%;
-  aspect-ratio: 1;
-  max-width: 390px;
+  aspect-ratio: 4 / 4.8;
   border-radius: var(--radius-lg);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
   overflow: hidden;
+  border: 1px solid var(--border-strong);
   position: relative;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
 }
 
 .about-img img {
@@ -939,7 +936,7 @@ section {
 }
 
 /* ==========================================================================
-   TECHNICAL SKILLS SECTION
+   TECHNICAL SKILLS SECTION — GROUPED PROFICIENCY TIERS
    ========================================================================== */
 #skills {
   background: var(--bg);
@@ -947,7 +944,7 @@ section {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
   gap: 2rem;
   max-width: 1140px;
   margin: 0 auto;
@@ -989,12 +986,12 @@ section {
 
 .skill-cat-title {
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #FFFFFF;
-  margin-bottom: 1.8rem;
+  margin-bottom: 0.6rem;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1004,55 +1001,38 @@ section {
   color: var(--text-muted);
 }
 
-.skill-item {
-  margin-bottom: 1.4rem;
-}
-
-.skill-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.88rem;
-  margin-bottom: 8px;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.skill-pct {
+.skill-cat-subtitle {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-dim);
-}
-
-.skill-bar-track {
-  height: 3px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.skill-bar-fill {
-  height: 100%;
-  background: #FFFFFF;
-  width: 0%;
-  transition: width 1.3s var(--ease-out);
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+  margin-bottom: 1.6rem;
+  letter-spacing: 0.5px;
 }
 
 .skill-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
 }
 
 .skill-tag {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  padding: 6px 14px;
+  padding: 7px 14px;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   transition: all 0.25s var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-tag i {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  transition: color 0.25s;
 }
 
 .skill-tag:hover {
@@ -1060,6 +1040,10 @@ section {
   color: #050505;
   border-color: #FFFFFF;
   transform: translateY(-2px);
+}
+
+.skill-tag:hover i {
+  color: #050505;
 }
 
 /* ==========================================================================
@@ -1199,8 +1183,40 @@ section {
   color: #FFFFFF;
 }
 
+.todo-badge {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-family: var(--font-mono);
+  background: rgba(234, 179, 8, 0.12);
+  color: #FACC15;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  padding: 1px 7px;
+  border-radius: var(--radius-sm);
+  margin-left: 6px;
+  letter-spacing: 0.5px;
+}
+
+.todo-pill {
+  color: #FACC15;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+}
+
+.cert-todo-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* ==========================================================================
-   INTERNSHIP EXPERIENCE SECTION (FEATURING 2 NEW 2026 INTERNSHIPS)
+   INTERNSHIP EXPERIENCE SECTION
    ========================================================================== */
 #experience {
   background: var(--bg);
@@ -1256,28 +1272,27 @@ section {
   border-radius: var(--radius-lg);
   padding: 2.2rem;
   transition: all 0.35s var(--ease-out);
-  position: relative;
 }
 
 .timeline-content:hover {
-  border-color: var(--border-hover);
-  background: rgba(255, 255, 255, 0.03);
-  transform: translateX(6px);
+  border-color: var(--border-strong);
+  background: var(--glass-strong);
+  transform: translateY(-4px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }
 
 .timeline-header-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
 }
 
 .timeline-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 600;
   color: #FFFFFF;
 }
@@ -1286,25 +1301,26 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
   background: #FFFFFF;
   color: #050505;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
 }
 
 .timeline-badge.outline {
-  background: rgba(255, 255, 255, 0.06);
-  color: #FFFFFF;
+  background: transparent;
+  color: var(--text-muted);
   border: 1px solid var(--border-strong);
 }
 
 .timeline-org {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   margin-bottom: 1.2rem;
   display: flex;
@@ -1312,55 +1328,58 @@ section {
   gap: 8px;
 }
 
-.timeline-org i {
-  font-size: 0.8rem;
-}
-
 .timeline-desc {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
   line-height: 1.8;
+  margin-bottom: 1.4rem;
   font-weight: 300;
-  margin-bottom: 1.2rem;
 }
 
 .timeline-highlights {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 1rem;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
 }
 
 .timeline-highlights li {
+  position: relative;
+  padding-left: 1.5rem;
   font-size: 0.88rem;
   color: var(--text-muted);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
   line-height: 1.6;
 }
 
 .timeline-highlights li::before {
-  content: '—';
+  content: '→';
+  position: absolute;
+  left: 0;
   color: #FFFFFF;
   font-family: var(--font-mono);
 }
 
 .recommendation-quote {
-  margin-top: 1.2rem;
-  padding: 1rem 1.4rem;
   background: rgba(255, 255, 255, 0.02);
   border-left: 2px solid #FFFFFF;
-  font-size: 0.86rem;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
   font-style: italic;
   color: var(--text-muted);
+  line-height: 1.7;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .recommendation-quote strong {
   color: #FFFFFF;
-  font-weight: 500;
+  font-style: normal;
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
 }
 
 /* ==========================================================================
@@ -1381,7 +1400,7 @@ section {
 
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
   gap: 1.8rem;
   max-width: 1140px;
   margin: 0 auto;
@@ -1391,111 +1410,92 @@ section {
   background: var(--glass);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 2.2rem 1.8rem;
-  text-align: center;
-  transition: all 0.4s var(--ease-out);
+  padding: 2.2rem;
+  transition: all 0.35s var(--ease-out);
   position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.cert-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center top, rgba(255,255,255,0.06) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.cert-card:hover::before {
-  opacity: 1;
 }
 
 .cert-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-6px);
-  background: rgba(255, 255, 255, 0.035);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  background: var(--glass-strong);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }
 
 .cert-icon {
-  width: 54px;
-  height: 54px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-strong);
+  width: 50px;
+  height: 50px;
   border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   color: #FFFFFF;
   margin-bottom: 1.4rem;
-  transition: all 0.3s;
-}
-
-.cert-card:hover .cert-icon {
-  background: #FFFFFF;
-  color: #050505;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
 }
 
 .cert-tag-meta {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 1.5px;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
   color: var(--text-dim);
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .cert-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 0.6rem;
   color: #FFFFFF;
+  margin-bottom: 0.6rem;
 }
 
 .cert-desc {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   line-height: 1.6;
+  font-weight: 300;
+  flex-grow: 1;
 }
 
 /* ==========================================================================
-   RESUME SECTION
+   RESUME DOWNLOAD SECTION
    ========================================================================== */
 #resume {
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  text-align: center;
 }
 
 .resume-card {
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto;
   background: var(--glass);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 4.5rem 3rem;
+  text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-.resume-card::after {
+.resume-card::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
 }
 
 .resume-icon {
-  font-size: 2.8rem;
+  font-size: 3rem;
   color: #FFFFFF;
   margin-bottom: 1.5rem;
 }
@@ -1687,7 +1687,7 @@ textarea.form-input {
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  cursor: none;
+  cursor: pointer;
   transition: all 0.3s var(--ease-out);
   box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
 }
@@ -1728,70 +1728,58 @@ footer {
   justify-content: center;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 1.05rem;
-  transition: all 0.3s;
+  transition: all 0.3s var(--ease-out);
+  font-size: 1.1rem;
 }
 
 .footer-social:hover {
-  color: #050505;
   background: #FFFFFF;
+  color: #050505;
   border-color: #FFFFFF;
   transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
 }
 
 .footer-copy {
-  font-size: 0.85rem;
-  color: var(--text-dim);
   font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
   letter-spacing: 0.5px;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1rem;
-  line-height: 1.6;
-}
-
-.footer-copy span {
-  color: #FFFFFF;
+  gap: 8px;
 }
 
 .footer-recruiter-hook {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-full);
   color: var(--text-muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.8px;
   text-decoration: none;
-  font-size: 0.8rem;
-  font-family: var(--font-mono);
-  letter-spacing: 0.3px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
 }
 
 .footer-recruiter-hook:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.3);
   color: #FFFFFF;
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
+  border-color: var(--border-hover);
 }
 
-.footer-recruiter-hook .recruiter-pulse-dot {
+.recruiter-pulse-dot {
   width: 6px;
   height: 6px;
   background: #FFFFFF;
   border-radius: 50%;
-  box-shadow: 0 0 8px #FFFFFF;
   animation: pulse-glow 1.2s infinite alternate;
-  flex-shrink: 0;
 }
 
-/* Toast */
+/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 2rem;
@@ -1800,16 +1788,18 @@ footer {
   color: #050505;
   padding: 1rem 1.6rem;
   border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
   display: flex;
   align-items: center;
   gap: 10px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-  z-index: 99999;
   transform: translateY(100px);
   opacity: 0;
   transition: all 0.4s var(--ease-out);
+  z-index: 100001;
+  pointer-events: none;
 }
 
 .toast.show {
@@ -1818,25 +1808,28 @@ footer {
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
    ========================================================================== */
 @media (max-width: 992px) {
   .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .about-img-wrap { max-width: 420px; margin: 0 auto; }
   .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
 }
 
 @media (max-width: 768px) {
+  nav { padding: 0 5%; height: 70px; }
   .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 80px;
+    position: fixed;
+    top: 70px;
     left: 0;
     right: 0;
     background: rgba(5, 5, 5, 0.98);
-    backdrop-filter: blur(25px);
-    padding: 2rem 6%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 2.5rem 0;
     border-bottom: 1px solid var(--border);
+    display: none;
     gap: 1.5rem;
   }
   .nav-links.open { display: flex; }
@@ -1866,11 +1859,6 @@ footer {
     display: none !important;
   }
 
-  /* Hide scroll indicator */
-  .scroll-indicator {
-    display: none !important;
-  }
-
   /* Disable canvas particle background (biggest perf killer) */
   #bg-canvas {
     display: none !important;
@@ -1881,13 +1869,13 @@ footer {
     display: none !important;
   }
 
-  /* Drastically reduce ambient orb blur (140px blur is extremely GPU-heavy) */
+  /* Drastically reduce ambient orb blur */
   .ambient-orb {
     filter: blur(60px) !important;
     opacity: 0.03 !important;
   }
 
-  /* Disable backdrop-filter on nav (very GPU-heavy on mobile) */
+  /* Disable backdrop-filter on nav */
   nav.scrolled {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -1912,7 +1900,7 @@ footer {
     -webkit-backdrop-filter: none !important;
   }
 
-  /* Disable floating icon animations (saves constant repaints) */
+  /* Disable floating icon animations */
   .tech-float {
     animation: none !important;
   }
@@ -1937,7 +1925,7 @@ footer {
     box-shadow: none !important;
   }
 
-  /* Disable hover transforms on cards (no hover on touch) */
+  /* Disable hover transforms on cards */
   .project-card:hover,
   .cert-card:hover,
   .skill-category:hover,
@@ -2063,7 +2051,7 @@ footer {
     <li><a href="#resume">Resume</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation menu">
     <span></span><span></span><span></span>
   </div>
 </nav>
@@ -2115,7 +2103,6 @@ footer {
       <div class="tech-float" title="Git"><i class="fab fa-github"></i></div>
     </div>
   </div>
-
 </section>
 
 <!-- ==========================================================================
@@ -2142,16 +2129,16 @@ footer {
 
     <div class="about-content reveal-right">
       <p class="about-text">
-        Technology is at its finest when it solves pressing, real-world problems. As a third-year Computer Engineering student specializing in AI &amp; Machine Learning, that purpose drives every project I architect. Whether implementing threshold-based URL classification systems, crafting autonomous multi-agent debate workflows with LangGraph, or optimizing high-throughput web frontends, I view software engineering as an art of precision and real-world impact.
+        Technology is at its finest when it solves pressing, real-world problems. As a fourth-year B.E. Computer Engineering student at Pillai College of Engineering, I focus on building practical, reliable systems across software development, web technologies, data science, and AI &amp; Machine Learning.
       </p>
       <p class="about-text">
-        Backed by rigorous hands-on industry internships in both <strong>Data Science &amp; Analytics (A+ Grade Performance)</strong> at Imarticus Learning and <strong>Web Development</strong> at InAmigos Foundation (honored with an executive Letter of Recommendation by the Founder &amp; CEO), I bring a cohesive blend of algorithmic rigour, analytical intuition, and clean UI/UX execution.
+        Currently working as a <strong>Software Development Intern</strong> at Tungsten Fitness Club Private Limited, I build on prior industry internships in <strong>Data Science &amp; Analytics (A+ Grade Performance)</strong> at Imarticus Learning and <strong>Web Development</strong> at InAmigos Foundation (honored with a Letter of Recommendation by the Founder &amp; CEO)—combining full-stack engineering with analytical rigor and clean UI/UX execution.
       </p>
 
       <div class="about-stats">
         <div class="stat-card">
-          <div class="stat-num counter" data-target="5">0</div>
-          <div class="stat-label">Core Projects</div>
+          <div class="stat-num counter" data-target="8">0</div>
+          <div class="stat-label">Projects &amp; Research</div>
         </div>
         <div class="stat-card">
           <div class="stat-num counter" data-target="3">0</div>
@@ -2159,7 +2146,7 @@ footer {
         </div>
         <div class="stat-card">
           <div class="stat-num counter" data-target="2">0</div>
-          <div class="stat-label">Internships (2026)</div>
+          <div class="stat-label">Completed Internships (2026)</div>
         </div>
       </div>
     </div>
@@ -2167,9 +2154,8 @@ footer {
 </section>
 
 <!-- ==========================================================================
-     TECHNICAL SKILLS SECTION
-     ========================================================================== */
--->
+     TECHNICAL SKILLS SECTION — GROUPED PROFICIENCY TIERS
+     ========================================================================== -->
 <section id="skills">
   <div class="section-header reveal">
     <div class="section-tag">Capabilities</div>
@@ -2178,87 +2164,58 @@ footer {
   </div>
 
   <div class="skills-grid">
-    <!-- Languages -->
+    <!-- Tier 1: Daily Use -->
     <div class="skill-category reveal" data-delay="0">
-      <div class="skill-cat-title"><i class="fa-solid fa-code"></i> Programming Languages</div>
-      <div class="skill-item">
-        <div class="skill-info"><span>Python</span><span class="skill-pct">90%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-info"><span>Java</span><span class="skill-pct">75%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-info"><span>JavaScript</span><span class="skill-pct">70%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+      <div class="skill-cat-title"><i class="fa-solid fa-bolt"></i> Daily Use</div>
+      <div class="skill-cat-subtitle">Technologies and tools in active daily production workflows</div>
+      <div class="skill-tags">
+        <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
+        <span class="skill-tag"><i class="fa-solid fa-brain"></i> Machine Learning / Scikit-Learn</span>
+        <span class="skill-tag"><i class="fa-solid fa-chart-line"></i> Data Preprocessing &amp; Feature Engineering</span>
+        <span class="skill-tag"><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
+        <span class="skill-tag"><i class="fa-solid fa-code"></i> VS Code &amp; Jupyter Notebooks</span>
+        <span class="skill-tag"><i class="fab fa-linux"></i> Linux / Bash</span>
       </div>
     </div>
 
-    <!-- AI/ML -->
+    <!-- Tier 2: Comfortable -->
     <div class="skill-category reveal" data-delay="100">
-      <div class="skill-cat-title"><i class="fa-solid fa-brain"></i> AI &amp; Machine Learning</div>
+      <div class="skill-cat-title"><i class="fa-solid fa-circle-check"></i> Comfortable</div>
+      <div class="skill-cat-subtitle">Proven project implementations, architecture, and industry deliverables</div>
       <div class="skill-tags">
-        <span class="skill-tag">Supervised Learning</span>
-        <span class="skill-tag">Data Preprocessing</span>
-        <span class="skill-tag">Feature Engineering</span>
-        <span class="skill-tag">Model Evaluation</span>
-        <span class="skill-tag">Generative AI</span>
-        <span class="skill-tag">LangGraph</span>
-        <span class="skill-tag">LangChain</span>
-        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+        <span class="skill-tag"><i class="fab fa-js"></i> Modern JavaScript</span>
+        <span class="skill-tag"><i class="fab fa-react"></i> React.js</span>
+        <span class="skill-tag"><i class="fab fa-node-js"></i> Node.js</span>
+        <span class="skill-tag"><i class="fa-solid fa-diagram-project"></i> LangGraph &amp; LangChain</span>
+        <span class="skill-tag"><i class="fa-solid fa-database"></i> MySQL &amp; Query Optimization</span>
+        <span class="skill-tag"><i class="fa-solid fa-fire-flame-curved"></i> Firebase / Firestore</span>
+        <span class="skill-tag"><i class="fa-solid fa-chart-pie"></i> Power BI</span>
+        <span class="skill-tag"><i class="fa-solid fa-network-wired"></i> RESTful APIs</span>
+        <span class="skill-tag"><i class="fa-solid fa-flask"></i> Flask</span>
+        <span class="skill-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</span>
       </div>
     </div>
 
-    <!-- Web Technologies -->
+    <!-- Tier 3: Familiar -->
     <div class="skill-category reveal" data-delay="200">
-      <div class="skill-cat-title"><i class="fa-solid fa-globe"></i> Web Technologies</div>
+      <div class="skill-cat-title"><i class="fa-solid fa-layer-group"></i> Familiar</div>
+      <div class="skill-cat-subtitle">Foundational knowledge, academic exposure, and emerging exploration</div>
       <div class="skill-tags">
-        <span class="skill-tag">HTML5 / CSS3</span>
-        <span class="skill-tag">Modern Vanilla JS</span>
-        <span class="skill-tag">React</span>
-        <span class="skill-tag">Flask</span>
-        <span class="skill-tag">Bootstrap</span>
-        <span class="skill-tag">RESTful APIs</span>
-        <span class="skill-tag">Responsive UI/UX</span>
-      </div>
-    </div>
-
-    <!-- Databases -->
-    <div class="skill-category reveal" data-delay="100">
-      <div class="skill-cat-title"><i class="fa-solid fa-database"></i> Databases &amp; Analytics</div>
-      <div class="skill-item">
-        <div class="skill-info"><span>MySQL</span><span class="skill-pct">80%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-info"><span>MongoDB</span><span class="skill-pct">65%</span></div>
-        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
-      </div>
-      <div class="skill-tags" style="margin-top: 1rem;">
-        <span class="skill-tag">Power BI</span>
-        <span class="skill-tag">EDA</span>
-        <span class="skill-tag">Data Visualisation</span>
-      </div>
-    </div>
-
-    <!-- Tools -->
-    <div class="skill-category reveal" data-delay="200">
-      <div class="skill-cat-title"><i class="fa-solid fa-screwdriver-wrench"></i> Developer Tools</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Git</span>
-        <span class="skill-tag">GitHub</span>
-        <span class="skill-tag">VS Code</span>
-        <span class="skill-tag">Jupyter Notebooks</span>
-        <span class="skill-tag">Linux / Bash</span>
-        <span class="skill-tag">Postman</span>
+        <span class="skill-tag"><i class="fa-solid fa-leaf"></i> MongoDB</span>
+        <span class="skill-tag"><i class="fa-solid fa-fire"></i> PyTorch / Deep Learning</span>
+        <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Google Cloud AI</span>
+        <span class="skill-tag"><i class="fa-solid fa-paper-plane"></i> Postman</span>
+        <span class="skill-tag"><i class="fa-brands fa-bootstrap"></i> Bootstrap &amp; Responsive UI</span>
+        <span class="skill-tag"><i class="fa-solid fa-route"></i> Driver.js</span>
+        <span class="skill-tag"><i class="fa-solid fa-microchip"></i> Computer Architecture</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ==========================================================================
-     FEATURED PROJECTS SECTION
+     FEATURED PROJECTS & RESEARCH SECTION
      ========================================================================== -->
 <section id="projects">
   <div class="section-header reveal">
@@ -2287,7 +2244,7 @@ footer {
         </div>
       </div>
       <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link">
+        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
           <i class="fab fa-github"></i> Source Code
         </a>
       </div>
@@ -2312,19 +2269,95 @@ footer {
         </div>
       </div>
       <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link">
+        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
           <i class="fab fa-github"></i> Source Code
         </a>
       </div>
     </div>
 
-    <!-- Project 03 -->
+    <!-- Project 03 (New) -->
+    <div class="project-card reveal" data-delay="200">
+      <div class="project-img">
+        <i class="fa-solid fa-cloud-bolt"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">03 — METEOROLOGICAL INTELLIGENCE &amp; LLMS</div>
+        <h3 class="project-title">WeatherGPT — Conversational Weather Intelligence</h3>
+        <p class="project-desc">
+          Specialized meteorological dialogue system and predictive query engine powered by LLMs. Provides natural language synthesis of meteorological data, localized forecast reasoning, and extreme weather anomaly detection.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">LLMs</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">Meteorology</span>
+          <span class="tech-tag">FastAPI</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link" data-todo="TODO: Add WeatherGPT GitHub repository URL" onclick="event.preventDefault();">
+          <i class="fab fa-github"></i> Source Code <span class="todo-badge">TODO</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 04 (New) -->
+    <div class="project-card reveal" data-delay="0">
+      <div class="project-img">
+        <i class="fa-solid fa-wind"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">04 — DEEP LEARNING &amp; ATMOSPHERIC MODELING</div>
+        <h3 class="project-title">Hierarchical AI Meteorologist</h3>
+        <p class="project-desc">
+          Hierarchical multi-scale deep learning model designed for atmospheric pattern analysis, multi-resolution sensor integration, and high-accuracy numerical weather forecast refinement.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">PyTorch</span>
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">Time Series</span>
+          <span class="tech-tag">Atmospheric Physics</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link" data-todo="TODO: Add Hierarchical AI Meteorologist GitHub repository URL" onclick="event.preventDefault();">
+          <i class="fab fa-github"></i> Source Code <span class="todo-badge">TODO</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 05 (New) -->
+    <div class="project-card reveal" data-delay="100">
+      <div class="project-img">
+        <i class="fa-solid fa-book-bookmark"></i>
+      </div>
+      <div class="project-body">
+        <div class="project-num">05 — IEEE RESEARCH &amp; SYSTEMATIC SURVEY</div>
+        <h3 class="project-title">Comprehensive Survey on AI in Meteorology</h3>
+        <p class="project-desc">
+          In-depth IEEE survey paper examining deep learning architectures, spatio-temporal transformers, and multi-modal radar/satellite data fusion across contemporary meteorological applications.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">IEEE</span>
+          <span class="tech-tag">Research Survey</span>
+          <span class="tech-tag">Deep Learning</span>
+          <span class="tech-tag">Spatio-Temporal ML</span>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link" data-todo="TODO: Add IEEE Publication / DOI URL" onclick="event.preventDefault();">
+          <i class="fa-solid fa-file-pdf"></i> IEEE Publication <span class="todo-badge">TODO</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Project 06 -->
     <div class="project-card reveal" data-delay="200">
       <div class="project-img">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
       <div class="project-body">
-        <div class="project-num">03 — CRISIS MANAGEMENT &amp; FULL-STACK</div>
+        <div class="project-num">06 — CRISIS MANAGEMENT &amp; FULL-STACK</div>
         <h3 class="project-title">SIH Disaster Management System</h3>
         <p class="project-desc">
           Smart India Hackathon project built for rapid crisis reporting, resource dispatching, volunteer coordination, and emergency rescue assistance to streamline disaster response.
@@ -2336,19 +2369,19 @@ footer {
         </div>
       </div>
       <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link">
+        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
           <i class="fab fa-github"></i> Source Code
         </a>
       </div>
     </div>
 
-    <!-- Project 04 -->
+    <!-- Project 07 -->
     <div class="project-card reveal" data-delay="0">
       <div class="project-img">
         <i class="fa-solid fa-book-open"></i>
       </div>
       <div class="project-body">
-        <div class="project-num">04 — DATABASE ARCHITECTURE</div>
+        <div class="project-num">07 — DATABASE ARCHITECTURE</div>
         <h3 class="project-title">Library Management System</h3>
         <p class="project-desc">
           Automated database management platform handling user cataloging, book issuance, return tracking, and real-time inventory reconciliation with comprehensive ACID transactions.
@@ -2360,19 +2393,19 @@ footer {
         </div>
       </div>
       <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link">
+        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
           <i class="fab fa-github"></i> Source Code
         </a>
       </div>
     </div>
 
-    <!-- Project 05 -->
+    <!-- Project 08 -->
     <div class="project-card reveal" data-delay="100">
       <div class="project-img">
         <i class="fa-brands fa-java"></i>
       </div>
       <div class="project-body">
-        <div class="project-num">05 — APPLICATION DEVELOPMENT</div>
+        <div class="project-num">08 — APPLICATION DEVELOPMENT</div>
         <h3 class="project-title">Java Web &amp; Desktop Software Suite</h3>
         <p class="project-desc">
           Comprehensive GUI and web application developed during internship training. Implemented OOP design patterns, clean module separation, unit testing, and structured input validation.
@@ -2385,7 +2418,7 @@ footer {
         </div>
       </div>
       <div class="project-links">
-        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link">
+        <a href="https://github.com/aabinraj" target="_blank" rel="noopener" class="project-link" data-todo="TODO: Add specific repository URL">
           <i class="fab fa-github"></i> Source Code
         </a>
       </div>
@@ -2394,7 +2427,7 @@ footer {
 </section>
 
 <!-- ==========================================================================
-     INTERNSHIP EXPERIENCE SECTION (FEATURING 2 NEW 2026 INTERNSHIPS)
+     INTERNSHIP EXPERIENCE SECTION
      ========================================================================== -->
 <section id="experience">
   <div class="section-header reveal">
@@ -2404,6 +2437,41 @@ footer {
   </div>
 
   <div class="timeline">
+    <!-- Internship 0: Tungsten Fitness Club Private Limited (Nov 2026 - Present) -->
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">November 2026 — Present</div>
+      <div class="timeline-content">
+        <div class="timeline-header-row">
+          <h3 class="timeline-title">Software Development Intern</h3>
+          <span class="timeline-badge"><i class="fa-solid fa-circle-dot"></i> Ongoing · 6 Months</span>
+        </div>
+        <div class="timeline-org">
+          <i class="fa-solid fa-building"></i> Tungsten Fitness Club Private Limited
+        </div>
+        <p class="timeline-desc">
+          Contributing to full-stack web application development, building responsive user interfaces, backend services, and interactive user onboarding experiences within an existing production codebase.
+        </p>
+
+        <ul class="timeline-highlights">
+          <li>Developing and maintaining modular React.js frontend components to improve interface usability and consistency.</li>
+          <li>Working on backend REST APIs, routes, controllers, and server-side logic with Node.js and Firebase / Firestore.</li>
+          <li>Implementing interactive guided user onboarding and product walkthroughs using Driver.js.</li>
+          <li>Debugging existing functionality, resolving software issues, and collaborating through Git and GitHub workflows.</li>
+        </ul>
+
+        <div class="project-tech" style="margin-bottom: 0;">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">Firebase / Firestore</span>
+          <span class="tech-tag">Driver.js</span>
+          <span class="tech-tag">Git &amp; GitHub</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Internship 1: InAmigos Foundation (May - June 2026) -->
     <div class="timeline-item reveal">
       <div class="timeline-dot"></div>
@@ -2555,20 +2623,22 @@ footer {
       <p class="cert-desc">Govind Shukla, Founder &amp; CEO · InAmigos Foundation</p>
     </div>
 
-    <!-- Cert 4: Power BI -->
+    <!-- Cert 4: Power BI (Flagged as TODO) -->
     <div class="cert-card reveal" data-delay="0">
       <div class="cert-icon"><i class="fa-solid fa-chart-simple"></i></div>
-      <div class="cert-tag-meta">Data Intelligence</div>
+      <div class="cert-tag-meta">Data Intelligence · <span class="todo-pill">TODO: Issuer &amp; Link</span></div>
       <h4 class="cert-title">Power BI Data Analysis</h4>
-      <p class="cert-desc">Enterprise Business Intelligence, DAX queries, and dashboard design</p>
+      <p class="cert-desc">Enterprise Business Intelligence, DAX queries, and dashboard design.</p>
+      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add credential verification link &amp; issuer</div>
     </div>
 
-    <!-- Cert 5: Python -->
+    <!-- Cert 5: Python (Flagged as TODO) -->
     <div class="cert-card reveal" data-delay="100">
       <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
-      <div class="cert-tag-meta">Programming Mastery</div>
+      <div class="cert-tag-meta">Programming Mastery · <span class="todo-pill">TODO: Issuer &amp; Link</span></div>
       <h4 class="cert-title">Python Certification</h4>
-      <p class="cert-desc">Data structures, OOP paradigms, and algorithms</p>
+      <p class="cert-desc">Data structures, OOP paradigms, and algorithms.</p>
+      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add credential verification link &amp; issuer</div>
     </div>
 
     <!-- Cert 6: Academic Honors -->
@@ -2579,12 +2649,13 @@ footer {
       <p class="cert-desc">Smart India Hackathon participant &amp; inter-collegiate technical accolades</p>
     </div>
 
-    <!-- Cert 7: Google Cloud AI -->
+    <!-- Cert 7: Google Cloud AI (Flagged as TODO) -->
     <div class="cert-card reveal" data-delay="300">
       <div class="cert-icon"><i class="fa-solid fa-cloud"></i></div>
-      <div class="cert-tag-meta">Deep Learning Foundations</div>
+      <div class="cert-tag-meta">Deep Learning Foundations · <span class="todo-pill">TODO: Link</span></div>
       <h4 class="cert-title">Google Cloud &amp; DeepMind</h4>
-      <p class="cert-desc">AI Research Foundations Track &amp; Cloud ML architectures</p>
+      <p class="cert-desc">AI Research Foundations Track &amp; Cloud ML architectures.</p>
+      <div class="cert-todo-hint"><i class="fa-solid fa-circle-exclamation"></i> TODO: Add completion verification link &amp; date</div>
     </div>
   </div>
 </section>
@@ -2649,30 +2720,28 @@ footer {
       </div>
     </div>
 
-    <!-- Hidden iframe for seamless zero-CORS submission across all origins (file://, localhost, GitHub Pages) -->
-    <iframe name="form_submission_frame" id="form_submission_frame" style="display:none;" tabindex="-1" aria-hidden="true"></iframe>
-
-    <form class="contact-form reveal-right" id="contact-form" action="https://formsubmit.co/abinrajlalraj165@gmail.com" method="POST" target="form_submission_frame" onsubmit="handleFormSubmit(event)">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" id="hidden_subject" value="New Portfolio Inquiry">
-
+    <!-- Contact Form with Web3Forms & FormSubmit AJAX Fallback + Honeypot -->
+    <form class="contact-form reveal-right" id="contact-form" action="https://formsubmit.co/abinrajlalraj165@gmail.com" method="POST" onsubmit="handleFormSubmit(event)">
+      <!-- Honeypot spam trap -->
+      <input type="checkbox" name="botcheck" id="botcheck" style="display: none;" tabindex="-1" autocomplete="off">
+      <input type="text" name="_honey" id="honeypot_text" style="display: none;" tabindex="-1" autocomplete="off">
+      
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Full Name</label>
+          <label class="form-label" for="name">Full Name</label>
           <input type="text" class="form-input" id="name" name="name" placeholder="Alex Turner" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Email Address</label>
+          <label class="form-label" for="email">Email Address</label>
           <input type="email" class="form-input" id="email" name="email" placeholder="alex@domain.com" required>
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Subject</label>
+        <label class="form-label" for="subject">Subject</label>
         <input type="text" class="form-input" id="subject" name="subject" placeholder="Project Inquiry / Opportunity" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Message</label>
+        <label class="form-label" for="message">Message</label>
         <textarea class="form-input" id="message" name="message" placeholder="Describe the collaboration or opportunity..." required></textarea>
       </div>
       <button type="submit" class="btn-submit" id="btn-submit">
@@ -2716,6 +2785,7 @@ footer {
 const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
 
 function scrambleText(element, finalText, duration = 1200, callback = null) {
+  if (!element) return;
   const startTime = performance.now();
   const len = finalText.length;
   
@@ -2723,7 +2793,6 @@ function scrambleText(element, finalText, duration = 1200, callback = null) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
     
-    // Calculate how many characters are resolved
     const resolvedCount = Math.floor(progress * len);
     let output = '';
     
@@ -2751,7 +2820,8 @@ function scrambleText(element, finalText, duration = 1200, callback = null) {
 }
 
 /* ==========================================================================
-   2. CRAZY LOADING SCREEN SEQUENCE
+   2. SESSION-AWARE LOADING SCREEN WITH FAIL-SAFE
+   Plays once per browser session. Subsequent page loads skip immediately.
    ========================================================================== */
 const loaderScreen = document.getElementById('loading-screen');
 const loaderName = document.getElementById('loader-name');
@@ -2760,55 +2830,100 @@ const loaderPct = document.getElementById('loader-pct');
 const loaderStatus = document.getElementById('loader-status-text');
 const loaderTimestamp = document.getElementById('loader-timestamp');
 
-// Update live UTC time in loader
+// Real live UTC time in loader
 function updateLoaderTime() {
+  if (!loaderTimestamp) return;
   const now = new Date();
-  loaderTimestamp.textContent = `[ ${now.toTimeString().split(' ')[0]} UTC ]`;
+  const h = String(now.getUTCHours()).padStart(2, '0');
+  const m = String(now.getUTCMinutes()).padStart(2, '0');
+  const s = String(now.getUTCSeconds()).padStart(2, '0');
+  loaderTimestamp.textContent = `[ ${h}:${m}:${s} UTC ]`;
 }
 updateLoaderTime();
+setInterval(updateLoaderTime, 1000);
 
-// Run loader progress sequence
-let loaderProgress = 0;
-const loaderDuration = 1900; // ~1.9s fast & exciting
-const loaderStartTime = performance.now();
+// Check if loader was already viewed in this browser session
+let hasSeenLoaderThisSession = false;
+try {
+  hasSeenLoaderThisSession = sessionStorage.getItem('portfolio_loader_seen') === 'true';
+} catch (e) {
+  hasSeenLoaderThisSession = false;
+}
 
-// Trigger scramble on loader title
-scrambleText(loaderName, 'ABINRAJ LALRAJ', 1400);
+if (hasSeenLoaderThisSession && loaderScreen) {
+  // Instant bypass for returning session visits
+  loaderScreen.style.display = 'none';
+  loaderScreen.classList.add('completed');
+  document.body.style.overflow = 'auto';
+  window.addEventListener('DOMContentLoaded', triggerHeroCipher);
+  setTimeout(triggerHeroCipher, 100);
+} else {
+  // Lock scroll while loader is active
+  document.body.style.overflow = 'hidden';
 
-const statusSteps = [
-  { at: 15, text: 'INITIALIZING COMPUTE MODULES...' },
-  { at: 40, text: 'VALIDATING 2026 INTERNSHIPS...' },
-  { at: 70, text: 'IMPORTING IMARTICUS & INAMIGOS RECORDS...' },
-  { at: 90, text: 'CALIBRATING UI/UX VIEWPORT...' },
-  { at: 100, text: 'SYSTEM READY // ACCESS GRANTED' }
-];
+  // Run loader progress sequence
+  let loaderProgress = 0;
+  const loaderDuration = 1800; // ~1.8s
+  const loaderStartTime = performance.now();
 
-function stepLoader(now) {
-  const elapsed = now - loaderStartTime;
-  loaderProgress = Math.min((elapsed / loaderDuration) * 100, 100);
-  
-  loaderBar.style.width = loaderProgress + '%';
-  loaderPct.textContent = Math.floor(loaderProgress) + '%';
-  
-  for (let s of statusSteps) {
-    if (loaderProgress >= s.at) {
-      loaderStatus.textContent = s.text;
+  scrambleText(loaderName, 'ABINRAJ LALRAJ', 1300);
+
+  const statusSteps = [
+    { at: 15, text: 'INITIALIZING COMPUTE MODULES...' },
+    { at: 40, text: 'VALIDATING 2026 INTERNSHIPS...' },
+    { at: 70, text: 'IMPORTING IMARTICUS & INAMIGOS RECORDS...' },
+    { at: 90, text: 'CALIBRATING UI/UX VIEWPORT...' },
+    { at: 100, text: 'SYSTEM READY // ACCESS GRANTED' }
+  ];
+
+  function stepLoader(now) {
+    const elapsed = now - loaderStartTime;
+    loaderProgress = Math.min((elapsed / loaderDuration) * 100, 100);
+    
+    if (loaderBar) loaderBar.style.width = loaderProgress + '%';
+    if (loaderPct) loaderPct.textContent = Math.floor(loaderProgress) + '%';
+    
+    if (loaderStatus) {
+      for (let s of statusSteps) {
+        if (loaderProgress >= s.at) {
+          loaderStatus.textContent = s.text;
+        }
+      }
+    }
+    
+    if (loaderProgress < 100) {
+      requestAnimationFrame(stepLoader);
+    } else {
+      setTimeout(() => {
+        dismissLoader();
+      }, 260);
     }
   }
-  
-  if (loaderProgress < 100) {
-    requestAnimationFrame(stepLoader);
-  } else {
-    // Finished loading: trigger smooth curtain dismiss
+  requestAnimationFrame(stepLoader);
+
+  function dismissLoader() {
+    if (!loaderScreen) return;
+    loaderScreen.classList.add('completed');
+    document.body.style.overflow = 'auto';
+    try {
+      sessionStorage.setItem('portfolio_loader_seen', 'true');
+    } catch (e) {}
+
+    // Fully remove from rendering tree after curtain dismiss to save background CPU
     setTimeout(() => {
-      loaderScreen.classList.add('completed');
-      document.body.style.overflow = 'auto';
-      // Trigger Hero Decrypt
-      triggerHeroCipher();
-    }, 280);
+      if (loaderScreen) loaderScreen.style.display = 'none';
+    }, 1100);
+
+    triggerHeroCipher();
   }
+
+  // Fail-safe: Force dismiss after 4 seconds if anything hangs
+  setTimeout(() => {
+    if (loaderScreen && loaderScreen.style.display !== 'none' && !loaderScreen.classList.contains('completed')) {
+      dismissLoader();
+    }
+  }, 4000);
 }
-requestAnimationFrame(stepLoader);
 
 /* ==========================================================================
    3. HERO NAME CIPHER INTERACTION
@@ -2830,29 +2945,38 @@ if (heroCipher) {
 }
 
 /* ==========================================================================
-   4. CUSTOM CURSOR (DIFFERENCE MODE) — Disabled on touch/mobile
+   4. CUSTOM CURSOR (DIFFERENCE MODE) — Fine pointer / Desktop only
+   Ensures touchscreen laptops and mobile retain native OS cursor.
    ========================================================================== */
-const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia('(pointer: coarse)').matches);
-
+const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 const cursorDot = document.getElementById('cursor-dot');
 const cursorCircle = document.getElementById('cursor-circle');
 let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
 let circleX = mouseX, circleY = mouseY;
+let isFirstMouseMove = true;
 
-if (!isTouchDevice) {
+if (finePointerQuery.matches && cursorDot && cursorCircle) {
   window.addEventListener('mousemove', e => {
     mouseX = e.clientX;
     mouseY = e.clientY;
+    if (isFirstMouseMove) {
+      circleX = mouseX;
+      circleY = mouseY;
+      isFirstMouseMove = false;
+      cursorDot.style.opacity = '1';
+      cursorCircle.style.opacity = '1';
+    }
     cursorDot.style.left = mouseX + 'px';
     cursorDot.style.top = mouseY + 'px';
   });
 
-  document.querySelectorAll('a, button, input, textarea, .project-card, .skill-category, .cert-card, .tech-float, .stat-card, #hero-cipher').forEach(el => {
+  document.querySelectorAll('a, button, input, textarea, .project-card, .cert-card, .tech-float, .stat-card, #hero-cipher, .skill-tag').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
   });
 
   (function animateFollower() {
+    if (!finePointerQuery.matches) return;
     circleX += (mouseX - circleX) * 0.15;
     circleY += (mouseY - circleY) * 0.15;
     cursorCircle.style.left = circleX + 'px';
@@ -2860,36 +2984,38 @@ if (!isTouchDevice) {
     requestAnimationFrame(animateFollower);
   })();
 } else {
-  // Hide cursor elements on touch devices
+  // Coarse pointer / touch-capable device: hide custom elements
   if (cursorDot) cursorDot.style.display = 'none';
   if (cursorCircle) cursorCircle.style.display = 'none';
-  document.body.style.cursor = 'auto';
 }
 
 /* ==========================================================================
-   5. INTERACTIVE SCROLL-REACTIVE BACKGROUND CANVAS
-      — Completely disabled on touch/mobile for performance
+   5. INTERACTIVE BACKGROUND CANVAS — Pauses when #hero is off-screen
    ========================================================================== */
 const canvas = document.getElementById('bg-canvas');
 let scrollY = window.scrollY;
 let targetScrollY = scrollY;
 let scrollVelocity = 0;
 let lastScrollY = scrollY;
+let isHeroVisible = true;
+let isCanvasLoopRunning = false;
 
-// Track scroll for progress bar and nav — always active
+// Track scroll for progress bar and nav
 window.addEventListener('scroll', () => {
   targetScrollY = window.scrollY;
-  const pct = targetScrollY / (document.body.scrollHeight - window.innerHeight) * 100;
-  document.getElementById('scroll-progress').style.width = pct + '%';
-  document.getElementById('navbar').classList.toggle('scrolled', targetScrollY > 40);
+  const maxScroll = document.body.scrollHeight - window.innerHeight;
+  const pct = maxScroll > 0 ? (targetScrollY / maxScroll) * 100 : 0;
+  const progBar = document.getElementById('scroll-progress');
+  if (progBar) progBar.style.width = pct + '%';
+  const nav = document.getElementById('navbar');
+  if (nav) nav.classList.toggle('scrolled', targetScrollY > 40);
   highlightNav();
 }, { passive: true });
 
 const orb1 = document.getElementById('orb-1');
 const orb2 = document.getElementById('orb-2');
 
-if (!isTouchDevice) {
-  // Full canvas particle system — desktop only
+if (finePointerQuery.matches && canvas) {
   const ctx = canvas.getContext('2d');
   let width, height;
   let particles = [];
@@ -2901,7 +3027,7 @@ if (!isTouchDevice) {
   resizeCanvas();
   window.addEventListener('resize', resizeCanvas);
 
-  const PARTICLE_COUNT = Math.min(Math.floor(window.innerWidth / 16), 85);
+  const PARTICLE_COUNT = Math.min(Math.floor(window.innerWidth / 18), 75);
   for (let i = 0; i < PARTICLE_COUNT; i++) {
     particles.push({
       baseX: Math.random() * window.innerWidth,
@@ -2909,14 +3035,19 @@ if (!isTouchDevice) {
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       radius: Math.random() * 1.5 + 0.5,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
       depth: Math.random() * 0.8 + 0.2,
-      alpha: Math.random() * 0.5 + 0.1
+      alpha: Math.random() * 0.45 + 0.1
     });
   }
 
   function renderBackground() {
+    if (!isHeroVisible) {
+      isCanvasLoopRunning = false;
+      return; // Stop animation loop when hero is off-screen!
+    }
+
     scrollY += (targetScrollY - scrollY) * 0.1;
     scrollVelocity = targetScrollY - lastScrollY;
     lastScrollY = targetScrollY;
@@ -2943,7 +3074,7 @@ if (!isTouchDevice) {
       const dist = Math.hypot(dx, dy);
       let shiftX = 0, shiftY = 0;
       if (dist < 120) {
-        const force = (1 - dist / 120) * 20;
+        const force = (1 - dist / 120) * 18;
         shiftX = -(dx / dist) * force;
         shiftY = -(dy / dist) * force;
       }
@@ -2959,11 +3090,11 @@ if (!isTouchDevice) {
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const d = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (d < 110) {
+        if (d < 105) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.07 * (1 - d / 110) * p.depth})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.06 * (1 - d / 105) * p.depth})`;
           ctx.lineWidth = 0.6;
           ctx.stroke();
         }
@@ -2972,14 +3103,30 @@ if (!isTouchDevice) {
 
     requestAnimationFrame(renderBackground);
   }
+
+  // IntersectionObserver to pause particle canvas whenever #hero leaves viewport
+  const heroSection = document.getElementById('hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isHeroVisible = entry.isIntersecting;
+        if (isHeroVisible && !isCanvasLoopRunning) {
+          isCanvasLoopRunning = true;
+          requestAnimationFrame(renderBackground);
+        }
+      });
+    }, { threshold: 0 });
+    heroObserver.observe(heroSection);
+  }
+
+  isCanvasLoopRunning = true;
   renderBackground();
 } else {
-  // Mobile: hide canvas, skip all particle rendering
   if (canvas) canvas.style.display = 'none';
 }
 
 /* ==========================================================================
-   6. SCROLL REVEAL OBSERVER
+   6. SCROLL REVEAL OBSERVER WITH UNOBSERVE
    ========================================================================== */
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -2988,14 +3135,10 @@ const observer = new IntersectionObserver((entries) => {
       setTimeout(() => {
         entry.target.classList.add('visible');
 
-        // Animate skill bars inside
-        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
-        });
-
-        // Animate stats numbers inside
+        // Animate stats counters inside once
         entry.target.querySelectorAll('.counter').forEach(animateCounter);
       }, delay);
+      observer.unobserve(entry.target);
     }
   });
 }, { threshold: 0.12 });
@@ -3033,11 +3176,15 @@ function highlightNav() {
 }
 
 function toggleMenu() {
-  document.getElementById('nav-links').classList.toggle('open');
+  const menu = document.getElementById('nav-links');
+  if (menu) menu.classList.toggle('open');
 }
 
 document.querySelectorAll('.nav-links a').forEach(a => {
-  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+  a.addEventListener('click', () => {
+    const menu = document.getElementById('nav-links');
+    if (menu) menu.classList.remove('open');
+  });
 });
 
 /* ==========================================================================
@@ -3054,6 +3201,7 @@ let roleIdx = 0, charIdx = 0, isDeleting = false;
 const typedElem = document.getElementById('typed-text');
 
 function typeRoles() {
+  if (!typedElem) return;
   const currentRole = roles[roleIdx];
   if (!isDeleting) {
     typedElem.textContent = currentRole.slice(0, ++charIdx);
@@ -3074,132 +3222,127 @@ function typeRoles() {
 typeRoles();
 
 /* ==========================================================================
-   9. CONTACT FORM DISPATCH & EMAIL INTEGRATION (EmailJS + Direct Delivery)
+   9. CONTACT FORM DISPATCH (Web3Forms + FormSubmit AJAX Fallback + Honeypot)
    ========================================================================== */
-// EmailJS Configuration (Optional - https://www.emailjs.com)
-// If you have your EmailJS credentials, enter them below:
-const EMAILJS_CONFIG = {
-  publicKey: "",   // e.g., "user_xxxxxxxxxxxxxxx"
-  serviceId: "",   // e.g., "service_gmail"
-  templateId: ""   // e.g., "template_portfolio"
-};
-
-// Initialize EmailJS if public key is configured
-if (window.emailjs && EMAILJS_CONFIG.publicKey) {
-  try {
-    emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-  } catch (e) {
-    console.warn('EmailJS init notice:', e);
-  }
-}
-
-let isSubmitting = false;
+// Web3Forms access key configuration:
+// Paste your key below to activate Web3Forms.
+// When left as empty string "", the form automatically uses FormSubmit AJAX!
+const WEB3FORMS_ACCESS_KEY = ""; // TODO: Paste your Web3Forms access key here
 
 async function handleFormSubmit(event) {
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const subject = document.getElementById('subject').value.trim();
-  const msg = document.getElementById('message').value.trim();
+  if (event) event.preventDefault();
+
+  const form = document.getElementById('contact-form');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const subjectInput = document.getElementById('subject');
+  const msgInput = document.getElementById('message');
+  const botCheck = document.getElementById('botcheck');
+  const honeyText = document.getElementById('honeypot_text');
+
   const btn = document.getElementById('btn-submit');
   const btnIcon = document.getElementById('btn-submit-icon');
   const btnText = document.getElementById('btn-submit-text');
-  const hiddenSubject = document.getElementById('hidden_subject');
-  const form = document.getElementById('contact-form');
+
+  // Honeypot spam check: if filled, quietly reject
+  if ((botCheck && botCheck.checked) || (honeyText && honeyText.value.trim() !== '')) {
+    console.warn('Bot detected by honeypot.');
+    showToast('Spam verification triggered.', false);
+    return;
+  }
+
+  const name = nameInput ? nameInput.value.trim() : '';
+  const email = emailInput ? emailInput.value.trim() : '';
+  const subject = subjectInput ? subjectInput.value.trim() : '';
+  const msg = msgInput ? msgInput.value.trim() : '';
 
   if (!name || !email || !msg) {
-    if (event) event.preventDefault();
     showToast('Please fill in all required fields.', false);
     return;
   }
 
-  // Strategy 1: If EmailJS credentials are provided, intercept and send via EmailJS
-  if (window.emailjs && EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.serviceId && EMAILJS_CONFIG.templateId) {
-    if (event) event.preventDefault();
-    btn.disabled = true;
-    btn.style.opacity = '0.75';
-    btnIcon.className = 'fa-solid fa-circle-notch fa-spin';
-    btnText.textContent = 'Transmitting Message...';
-
-    try {
-      await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
-        from_name: name,
-        from_email: email,
-        reply_to: email,
-        subject: subject || `New portfolio contact from ${name}`,
-        message: msg,
-        to_email: 'abinrajlalraj165@gmail.com'
-      });
-      showToast('Message sent to Abinraj via EmailJS! 🚀', true);
-      form.reset();
-    } catch (error) {
-      console.error('EmailJS dispatch error:', error);
-      const mailtoUrl = `mailto:abinrajlalraj165@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${msg}`)}`;
-      showToast('Direct delivery failed. Opening email app...', false);
-      setTimeout(() => { window.location.href = mailtoUrl; }, 1000);
-    } finally {
-      btn.disabled = false;
-      btn.style.opacity = '1';
-      btnIcon.className = 'fa-solid fa-paper-plane';
-      btnText.textContent = 'Send Message';
-    }
-    return;
-  }
-
-  // Strategy 2: Direct delivery via standard FormSubmit (Works on file://, localhost, and live web)
-  if (hiddenSubject) {
-    hiddenSubject.value = subject ? `Portfolio Message: ${subject} (${name})` : `New Portfolio Inquiry from ${name}`;
-  }
-
-  isSubmitting = true;
   btn.disabled = true;
   btn.style.opacity = '0.75';
   btnIcon.className = 'fa-solid fa-circle-notch fa-spin';
   btnText.textContent = 'Transmitting Message...';
 
-  const resetFormAfterSend = () => {
-    if (isSubmitting) {
-      isSubmitting = false;
-      showToast('Message sent directly to Abinraj\'s Gmail inbox! 🚀', true);
-      form.reset();
-      btn.disabled = false;
-      btn.style.opacity = '1';
-      btnIcon.className = 'fa-solid fa-paper-plane';
-      btnText.textContent = 'Send Message';
+  try {
+    if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY.trim() !== '') {
+      // Primary Route: Web3Forms API
+      const formData = new FormData(form);
+      formData.set('access_key', WEB3FORMS_ACCESS_KEY.trim());
+      formData.set('subject', subject || `Portfolio Inquiry from ${name}`);
+      formData.set('from_name', name);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        showToast('Message sent to Abinraj successfully! 🚀', true);
+        form.reset();
+      } else {
+        throw new Error(data.message || 'Web3Forms returned unsuccessful response');
+      }
+    } else {
+      // Fallback Route: FormSubmit AJAX (Active until Web3Forms key is added)
+      const response = await fetch('https://formsubmit.co/ajax/abinrajlalraj165@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          _subject: subject ? `Portfolio Message: ${subject} (${name})` : `New Portfolio Inquiry from ${name}`,
+          message: msg
+        })
+      });
+
+      if (response.ok) {
+        showToast('Message sent directly to Abinraj\'s inbox! 🚀', true);
+        form.reset();
+      } else {
+        throw new Error('FormSubmit endpoint status: ' + response.status);
+      }
     }
-  };
-
-  const iframe = document.getElementById('form_submission_frame');
-  if (iframe) {
-    iframe.onload = resetFormAfterSend;
+  } catch (error) {
+    console.error('Contact form transmission error:', error);
+    showToast('Direct delivery failed. Opening your email app...', false);
+    const mailtoUrl = `mailto:abinrajlalraj165@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`From: ${name} (${email})\n\nMessage:\n${msg}`)}`;
+    setTimeout(() => { window.location.href = mailtoUrl; }, 1400);
+  } finally {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btnIcon.className = 'fa-solid fa-paper-plane';
+    btnText.textContent = 'Send Message';
   }
-  // Safety fallback timeout
-  setTimeout(resetFormAfterSend, 2200);
-}
-
-// Backward compatibility helper
-function sendMessage() {
-  handleFormSubmit(null);
 }
 
 function showToast(msg, success = true) {
   const toast = document.getElementById('toast');
-  document.getElementById('toast-msg').textContent = msg;
+  const toastMsg = document.getElementById('toast-msg');
+  if (!toast || !toastMsg) return;
+  toastMsg.textContent = msg;
   toast.style.background = success ? '#FFFFFF' : '#FF4D4F';
   toast.style.color = success ? '#050505' : '#FFFFFF';
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3800);
+  setTimeout(() => toast.classList.remove('show'), 4000);
 }
 
 /* ==========================================================================
-   10. CARD TILT 3D PARALLAX — Disabled on touch/mobile
+   10. CARD TILT 3D PARALLAX — Desktop Fine Pointer Only
    ========================================================================== */
-if (!isTouchDevice) {
+if (finePointerQuery.matches) {
   document.querySelectorAll('.project-card, .timeline-content').forEach(card => {
     card.addEventListener('mousemove', e => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
-      card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${-y / 30}deg) rotateY(${x / 30}deg)`;
+      card.style.transform = `translateY(-8px) perspective(1000px) rotateX(${-y / 32}deg) rotateY(${x / 32}deg)`;
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = '';
